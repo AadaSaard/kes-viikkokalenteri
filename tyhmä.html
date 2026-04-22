@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Kesävikkö Kalenteri</title>
+   <link rel="stylesheet" href="typera.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Kesäviikkö Kalenteri</h1>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="calendar">
+                <div class="week" data-week="1" data-info="Lisää viikko 1:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Helsinki, Finland">Viikko 1</div>
+                <div class="week" data-week="2" data-info="Lisää viikko 2:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Tampere, Finland">Viikko 2</div>
+                <div class="week" data-week="3" data-info="Lisää viikko 3:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Turku, Finland">Viikko 3</div>
+                <div class="week" data-week="4" data-info="Lisää viikko 4:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Oulu, Finland">Viikko 4</div>
+                <div class="week" data-week="5" data-info="Lisää viikko 5:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Jyväskylä, Finland">Viikko 5</div>
+                <div class="week" data-week="6" data-info="Lisää viikko 6:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Kuopio, Finland">Viikko 6</div>
+                <div class="week" data-week="7" data-info="Lisää viikko 7:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Lahti, Finland">Viikko 7</div>
+                <div class="week" data-week="8" data-info="Lisää viikko 8:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Pori, Finland">Viikko 8</div>
+                <div class="week" data-week="9" data-info="Lisää viikko 9:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Vaasa, Finland">Viikko 9</div>
+                <div class="week" data-week="10" data-info="Lisää viikko 10:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Joensuu, Finland">Viikko 10</div>
+                <div class="week" data-week="11" data-info="Lisää viikko 11:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Lappeenranta, Finland">Viikko 11</div>
+                <div class="week" data-week="12" data-info="Lisää viikko 12:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Rovaniemi, Finland">Viikko 12</div>
+                <div class="week" data-week="13" data-info="Lisää viikko 13:n tiedot tähän." data-mapurl="https://maps.google.com/maps?q=Kemi, Finland">Viikko 13</div>
+            </div>
+            <div id="modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="week-header"></h2>
+                    <div id="week-info"></div>
+                    <div id="map-card">
+                        <h3>Sijainti</h3>
+                        <iframe id="map-iframe" width="100%" height="300" frameborder="0" style="border:0" allowfullscreen></iframe>
+                        <br>
+                        <a id="map-link" href="#" target="_blank">Avaa Google Mapsissa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const weekHeaders = {
+            1: "Viikko 1 (18.5-24.5)",
+            2: "Viikko 2 (25.5-31.5)",
+            3: "Viikko 3 (1.6-7.6)",
+            4: "Viikko 4 (8.6-14.6)",
+            5: "Viikko 5 (15.6-21.6)",
+            6: "Viikko 6 (22.6-28.6)",
+            7: "Viikko 7 (29.6-5.7)",
+            8: "Viikko 8 (6.7-12.7)",
+            9: "Viikko 9 (13.7-19.7)",
+            10: "Viikko 10 (20.7-26.7)",
+            11: "Viikko 11 (27.7-2.8)",
+            12: "Viikko 12 (3.8-9.8)",
+            13: "Viikko 13 (10.8-16.8)"
+        };
+
+        const weeks = document.querySelectorAll('.week');
+        const modal = document.getElementById('modal');
+        const weekHeader = document.getElementById('week-header');
+        const weekInfo = document.getElementById('week-info');
+        const closeBtn = document.querySelector('.close');
+
+        weeks.forEach(week => {
+            week.addEventListener('click', () => {
+                const weekNum = week.getAttribute('data-week');
+                const info = week.getAttribute('data-info');
+                const mapUrl = week.getAttribute('data-mapurl');
+                weekHeader.textContent = weekHeaders[weekNum];
+                weekInfo.innerHTML = info;
+                if (mapUrl) {
+                    document.getElementById('map-iframe').src = `${mapUrl}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                    document.getElementById('map-link').href = mapUrl;
+                }
+                modal.style.display = 'block';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
